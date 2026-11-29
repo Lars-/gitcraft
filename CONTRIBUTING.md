@@ -102,8 +102,9 @@ GitCraft usable with a screen reader: give every new control an accessible name.
 `crates/app/tests` run `git` against the built `gitcraft`, to see it ask through the window.
 
 **`packaging`** turns a release build into what people install: `linux.sh` makes the Debian
-package and the AppImage, `windows.ps1` the installer for Windows (from `gitcraft.wxs`, with
-WiX 3) and `macos.sh` GitCraft.app in a disk image. The release workflow builds every download
+package, the AppImage and the Flatpak (from `io.github.Lars_.gitcraft.yml`, which builds git
+too), `windows.ps1` the installer for Windows (from `gitcraft.wxs`, with WiX 3) and `macos.sh`
+GitCraft.app in a disk image. The release workflow builds every download
 and tries each package on its own system, installing it and starting GitCraft from it, for each
 version tag and for each pull request that changes how they are made.
 

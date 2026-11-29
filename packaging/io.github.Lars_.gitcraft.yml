@@ -1,0 +1,40 @@
+# The Flatpak, made by linux.sh from the files it puts in root/ beside this manifest: the release
+# build, the menu entry and the icon. The runtime has no git, so the Flatpak brings its own.
+id: io.github.Lars_.gitcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: gitcraft
+rename-desktop-file: gitcraft.desktop
+rename-icon: gitcraft
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  # Repositories can be anywhere, and git and ssh read their config and keys in the home folder.
+  - --filesystem=host
+  - --socket=ssh-auth
+  # git's config in ~/.config/git, which the sandbox puts in its own config folder for git to find.
+  - --filesystem=xdg-config/git
+modules:
+  - name: git
+    buildsystem: simple
+    build-commands:
+      - make -j $FLATPAK_BUILDER_N_JOBS prefix=/app NO_GETTEXT=1 NO_PERL=1 NO_PYTHON=1 NO_RUST=1
+        NO_TCLTK=1 INSTALL_SYMLINKS=1 install
+    sources:
+      - type: archive
+        url: https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz
+        sha256: f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f
+  - name: gitcraft
+    buildsystem: simple
+    build-commands:
+      - cp -r usr/. /app
+      - install -Dm644 -t /app/share/metainfo io.github.Lars_.gitcraft.metainfo.xml
+    sources:
+      - type: dir
+        path: root
+      - type: file
+        path: io.github.Lars_.gitcraft.metainfo.xml

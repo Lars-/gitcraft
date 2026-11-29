@@ -134,9 +134,15 @@ on x86-64 and on ARM:
 - **macOS**: GitCraft.app in a disk image (`gitcraft-v…-arm64.dmg` for Apple silicon,
   `-x86_64.dmg` for Intel). Open it and drag GitCraft into Applications.
 - **Linux**: a Debian package that puts GitCraft in the menu
-  (`sudo apt install ./gitcraft-v…-amd64.deb`), and an AppImage that runs without installing.
+  (`sudo apt install ./gitcraft-v…-amd64.deb`), an AppImage that runs without installing, and a
+  Flatpak (`flatpak install --user gitcraft-v…-x86_64.flatpak`, or `-aarch64`) that takes its
+  runtime from [Flathub](https://flathub.org).
 
 Every release also has the program on its own in an archive, for each system.
+
+The Flatpak brings its own git and runs it in its sandbox. Your git config and ssh keys work there,
+but hooks, credential helpers and GPG signing that need programs from your system do not; for
+those, use the Debian package or the AppImage.
 
 The Windows and macOS downloads are not signed with a certificate yet, so the first time you open
 them the system asks whether you trust them:
