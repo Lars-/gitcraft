@@ -45,19 +45,26 @@ jobs:
           mkdir "$name"
           cp "target/${{ matrix.target }}/release/$binary" README.md LICENSE-MIT LICENSE-APACHE "$name/"
           if [[ "${{ matrix.target }}" == *windows* ]]; then 7z a -bso0 "$name.zip" "$name"; else tar czf "$name.tar.gz" "$name"; fi
+      # The flatpak-builder of Ubuntu 22.04 is too old for the SDK, so it comes from Flatpak's own PPA.
       - name: Linux packages
         if: runner.os == 'Linux'
-        run: packaging/linux.sh target/${{ matrix.target }}/release/gitcraft "$(uname -m)" "$version"
-      # The package has to install, and GitCraft from both has to still run after ten seconds on a
-      # virtual screen: when it cannot open its window, it stops at once.
+        run: |
+          sudo add-apt-repository -y ppa:flatpak/stable
+          sudo apt-get install -y flatpak flatpak-builder
+          packaging/linux.sh target/${{ matrix.target }}/release/gitcraft "$(uname -m)" "$version"
+      # The packages have to install, the Flatpak with its own git, and GitCraft from each has to
+      # still run after ten seconds on a virtual screen: when it cannot open its window, it stops at once.
       - name: Try the Linux packages
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get update -qq
           sudo apt-get install -y ./gitcraft-*.deb desktop-file-utils xvfb
           desktop-file-validate /usr/share/applications/gitcraft.desktop
           xvfb-run -a timeout 10 gitcraft || test $? = 124
           xvfb-run -a timeout 10 ./gitcraft-*.AppImage --appimage-extract-and-run || test $? = 124
+          flatpak install --user -y --noninteractive ./gitcraft-*.flatpak
+          desktop-file-validate ~/.local/share/flatpak/exports/share/applications/io.github.Lars_.gitcraft.desktop
+          flatpak run --command=git io.github.Lars_.gitcraft --version
+          xvfb-run -a timeout 10 flatpak run io.github.Lars_.gitcraft || test $? = 124
       - name: Windows installer
         if: runner.os == 'Windows'
         shell: pwsh

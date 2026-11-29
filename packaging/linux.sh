@@ -1,6 +1,6 @@
 #!/bin/sh
-# Makes the Debian package and the AppImage of a Linux release build, in the current folder.
-# Usage: packaging/linux.sh <gitcraft binary> <x86_64|aarch64> <version>
+# Makes the Debian package, the AppImage and the Flatpak of a Linux release build, in the current
+# folder. Usage: packaging/linux.sh <gitcraft binary> <x86_64|aarch64> <version>
 set -eu
 binary=$(realpath "$1")
 arch=$2
@@ -36,6 +36,17 @@ fetch runtime "https://github.com/AppImage/type2-runtime/releases/download/20251
 chmod +x "$tmp/appimagetool"
 APPIMAGE_EXTRACT_AND_RUN=1 ARCH=$arch "$tmp/appimagetool" --runtime-file "$tmp/runtime" "$tmp/AppDir" \
   "$out/gitcraft-v$version-$arch.AppImage"
+
+# The Flatpak runs on the runtime from Flathub, which it names for those who install it.
+flathub=https://dl.flathub.org/repo/flathub.flatpakrepo
+cp packaging/io.github.Lars_.gitcraft.yml "$tmp/"
+sed "s|</component>|  <releases><release version=\"$version\" date=\"$(date -u +%F)\"/></releases>\n&|" \
+  packaging/io.github.Lars_.gitcraft.metainfo.xml > "$tmp/io.github.Lars_.gitcraft.metainfo.xml"
+flatpak remote-add --user --if-not-exists flathub $flathub
+flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse --state-dir="$tmp/state" \
+  --repo="$tmp/repo" "$tmp/flatpak" "$tmp/io.github.Lars_.gitcraft.yml"
+flatpak build-bundle --runtime-repo=$flathub "$tmp/repo" "$out/gitcraft-v$version-$arch.flatpak" \
+  io.github.Lars_.gitcraft
 
 # The Debian package needs the newest glibc the binary asks for, git, and the libraries the
 # window loads while it runs: EGL, and Wayland's or X11's.

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What software centres show about the Flatpak; linux.sh adds the version. -->
+<component type="desktop-application">
+  <id>io.github.Lars_.gitcraft</id>
+  <name>GitCraft</name>
+  <summary>Fast graphical git client</summary>
+  <developer>
+    <name>Lars Jansen</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <description>
+    <p>
+      GitCraft shows every branch at once in a commit graph and does what you do with a repository
+      day to day: stage single lines, commit, branch, merge, rebase, resolve conflicts, fetch, pull
+      and push. Big repositories open instantly.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.Lars_.gitcraft.desktop</launchable>
+  <url type="homepage">https://github.com/Lars-/gitcraft</url>
+  <url type="bugtracker">https://github.com/Lars-/gitcraft/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Every branch of a repository in the commit graph</caption>
+      <image>https://raw.githubusercontent.com/Lars-/gitcraft/main/docs/screenshot.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+</component>

@@ -72,10 +72,11 @@ drive it the way a user does, and keeps every benchmark as fast as before.
 - [x] Packaging, part 2: an installer for Windows (MSI) that puts GitCraft in the Start menu, and
       GitCraft.app in a disk image for macOS, both with the icon; not yet signed with a
       certificate, so the README says how to open them
+- [x] Packaging, part 3: a Flatpak for Linux, with the icon, a menu entry and its own git
 
 ## Next
 
-1. **Packaging**, part 3: a Flatpak for Linux, with the icon and a menu entry.
+Everything planned for 1.0 is done.
 
 ## After 1.0
 
