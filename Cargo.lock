@@ -1185,7 +1185,7 @@ dependencies = [
 
 [[package]]
 name = "gitcraft"
-version = "0.32.0"
+version = "0.32.1"
 dependencies = [
  "eframe",
  "egui_kittest",
@@ -1198,7 +1198,7 @@ dependencies = [
 
 [[package]]
 name = "gitcraft-core"
-version = "0.32.0"
+version = "0.32.1"
 dependencies = [
  "criterion",
  "gix",
